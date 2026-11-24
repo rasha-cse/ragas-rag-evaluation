@@ -1,0 +1,30 @@
+[
+  {
+    "user_input": "How much does the Pro plan cost?",
+    "reference": "The Pro plan costs $9 per user per month and includes 1 TB of storage per user and email support within 24 hours."
+  },
+  {
+    "user_input": "Can I get a refund if I cancel after two months?",
+    "reference": "No. Refunds are only available within 14 days of the first payment. You can still cancel at any time and keep access until the end of the paid period."
+  },
+  {
+    "user_input": "I accidentally deleted a file last week. Can I get it back?",
+    "reference": "Yes. Deleted files stay in the Trash for 30 days, and you can restore them from the web app under Trash > Restore."
+  },
+  {
+    "user_input": "What's the biggest file I can upload on the Free plan?",
+    "reference": "On the Free plan the maximum single file size is 2 GB."
+  },
+  {
+    "user_input": "Can I put a password on a shared link?",
+    "reference": "Yes, on the Pro and Business plans you can add a password and an expiry date to shared links."
+  },
+  {
+    "user_input": "Which plan includes SSO and phone support?",
+    "reference": "The Business plan, at $25 per user per month, includes single sign-on (SSO) and 24/7 phone support."
+  },
+  {
+    "user_input": "Do you offer an on-premise version I can host myself?",
+    "reference": "The knowledge base doesn't mention an on-premise version, so the assistant should say it doesn't know and suggest contacting support@acme.example."
+  }
+]
