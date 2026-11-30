@@ -4,4 +4,5 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
-results/
+results/*
+!results/ragas_results.csv

@@ -37,6 +37,8 @@ ragas-rag-evaluation/
 │   └── testset.json          # Questions + reference answers
 ├── evals/
 │   └── metrics.py            # Judge LLM, embeddings, Ragas metrics, thresholds
+├── results/
+│   └── ragas_results.csv     # Sample output (illustrative, see below)
 ├── tests/
 │   └── test_retriever.py     # Fast retriever tests (no API key needed)
 ├── run_eval.py               # Runs the bot on the test set and scores it
@@ -78,6 +80,26 @@ python run_eval.py
 ```
 
 It prints the scores for each question, the average per metric with PASS/FAIL, and saves everything to `results/ragas_results.csv`. Add `--check` to exit with an error when any metric is below its threshold. CI uses this.
+
+### Sample results
+
+[`results/ragas_results.csv`](results/ragas_results.csv) shows what the output looks like. **It is an illustrative sample, not a real run:** the retrieved passages are the real output of this project's retriever, but the answers and scores were written by hand to show typical patterns. Running `python run_eval.py` overwrites it with your real results.
+
+The averages in the sample:
+
+| Metric | Average | Threshold | Result |
+|---|---|---|---|
+| Context Precision | 0.80 | 0.60 | PASS |
+| Context Recall | 0.79 | 0.70 | PASS |
+| Faithfulness | 0.95 | 0.80 | PASS |
+| Answer Relevancy | 0.78 | 0.60 | PASS |
+| Factual Correctness | 0.75 | 0.50 | PASS |
+
+What the low scores in the sample point to:
+
+- **"I accidentally deleted a file…"**: the retriever finds the 30-day Trash passage but misses "Trash > Restore". So Context Recall is 0.50, and the answer can't say *how* to restore the file (Factual Correctness 0.50).
+- **"Can I get a refund…"**: the unrelated two-factor authentication passage is ranked first, which lowers Context Precision to 0.58, though the answer itself is fine.
+- **"Do you offer an on-premise version…"**: the knowledge base has nothing on this, so every retrieval score is 0. The bot correctly says it doesn't know, which keeps Faithfulness at 1.0, but Ragas scores a non-committal answer 0 for Answer Relevancy. Expect this pattern for "out-of-scope" questions.
 
 ## Reading the results
 
